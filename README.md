@@ -1,4 +1,6 @@
-# Afet Destek ve Bilgilendirme Merkezi
+# AfetDestek
+
+Afet yardımı ve bilgilendirme platformu
 
 Afetlerden etkilenen kişilerin yardım ihtiyaçlarını, gönüllüleri ve destek olmak isteyenleri bir araya getirmeyi amaçlayan Türkçe bir web arayüzü prototipi. Proje; yardım talebi, gönüllülük, bağış ve afet öncesi/sırası/sonrası bilgilendirme ekranları sunar.
 
@@ -28,8 +30,8 @@ Proje için paket kurulumu veya derleme adımı gerekmez.
 1. Depoyu bilgisayarınıza klonlayın:
 
    ```bash
-   git clone https://github.com/hyrs049/jam.git
-   cd jam
+   git clone https://github.com/hyrs049/AfetDestek.git
+   cd AfetDestek
    ```
 
 2. `afet.html` dosyasını tarayıcınızda açın. Alternatif olarak proje klasörünü Visual Studio Code ile açıp **Live Server** gibi yerel bir statik sunucu eklentisi kullanabilirsiniz.
