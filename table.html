@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deprem Yardım Tablosu</title>
+  <link href="./bootstrap/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f5fdfc;
+    }
+    .table-container {
+      margin: 30px auto;
+      padding: 20px;
+      border: 1px solid #ffb3ab;
+      border-radius: 10px;
+      background-color: #fff;
+    }
+    .header-text {
+      text-align: center;
+      color: #ff4c4c;
+      font-weight: bold;
+      font-size: 2rem;
+      margin-top: 20px;
+    }
+    .sub-header {
+      text-align: center;
+      background-color: #ff6b6b;
+      color: white;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 20px 0;
+    }
+    .explanation {
+      white-space: pre-wrap;
+    }
+    .back-button {
+    display: block;
+    width: 200px;
+    margin: 20px auto;
+    padding: 12px;
+    background-color: #ff4c4c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+
+  .back-button:hover {
+    background-color: #d50000;
+    transform: scale(1.05);
+  }
+  </style>
+</head>
+<body>
+
+  <div class="container" >
+    <div class="header-text">Deprem Yardım Tablosu</div>
+    <div class="sub-header">
+      Deprem bölgesindeki yardım durumu ve veriler aşağıda yer almaktadır. Yardım etmek için lütfen iletişime geçin.
+    </div>
+
+    <div class="table-container">
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle text-center">
+          <thead class="table-danger">
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Age</th>
+              <th>Health Status</th>
+              <th>Patients</th>
+              <th>Shelter Status</th>
+              <th>Needs</th>
+              <th>Score</th>
+              <th>Explanation</th>
+              <th>Date Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Melih Emin</td>
+              <td>melihemin10@gmail.com</td>
+              <td>5050083766</td>
+              <td>Gaziantep Şahinbey Akkent Mahallesi</td>
+              <td>20</td>
+              <td>farenjit<br>astım<br>reflü</td>
+              <td>3</td>
+              <td>evimiz sağlam ama korkuyorum</td>
+              <td>su<br>bot<br>giysi<br>ekmek</td>
+              <td>78</td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#explanation1" aria-expanded="false" aria-controls="explanation1">
+                  Show
+                </button>
+                <div class="collapse mt-2 text-start" id="explanation1">
+                  Açıklama: Yaş: 20 (Orta öncelik) Sağlık Durumu: Farenjit, astım, reflü (Orta-Yüksek öncelik. Astım durumu acil durumlarda risk oluşturabilir) Barınma Durumu: Ev sağlam olmasına rağmen korku (Orta öncelik. Psikolojik etki önemli) Yanındaki Kişi Sayısı: 3 (Orta öncelik)
+                  <br><strong>İhtiyaçlar:</strong> Su, bot, giysi, ekmek (Yüksek öncelik. Temel ihtiyaçlar karşılanmalı)
+                  <br>Bu faktörlerin birleşimi, bu yardım talebine yüksek bir öncelik verilmesini gerektiriyor. Özellikle sağlık durumu ve temel ihtiyaçların karşılanması öncelikli olmalı.
+                </div>
+              </td>
+              <td>2025-05-03 04:38:30.807208</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <button class="back-button" onclick="navigateTo('./afet.html')">Ana Sayfaya Dön</button>
+  <script>
+function navigateTo(url) {
+    document.body.style.opacity = "0";
+    setTimeout(() => {
+        history.pushState(null, null, url); // Geçmişe ekleme yap
+        window.location.href = url;
+    }, 300);
+}
+  </script>
+  <script src="./bootstrap/bootstrap/js/bootstrap.min.js"></script>
+</body>
+</html>

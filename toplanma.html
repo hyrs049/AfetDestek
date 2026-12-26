@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toplanma Alanları</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      margin-top: 15px;
+    }
+
+    .search-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    select, .search-btn {
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .search-btn {
+      background-color: red;
+      color: white;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s;
+    }
+
+    .search-btn:hover {
+      background-color: darkred;
+    }
+
+    .back-btn {
+      display: block;
+      width: 200px;
+      margin: 20px auto;
+      padding: 12px;
+      font-size: 1em;
+      background-color: #444;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #222;
+    }
+  </style>
+  <script>
+    function searchLocations() {
+      alert("Seçilen şehir ve ilçeye göre haritayı güncellemek için API entegrasyonu gerekir.");
+    }
+  </script>
+</head>
+<body>
+
+  <div class="container" >
+    <h2>En Yakın Toplanma Alanları</h2>
+    <p>Aşağıdaki haritadan toplanma alanlarını görebilirsiniz.</p>
+
+    <div class="search-container">
+      <select id="city">
+        <option value="">Şehir Seç</option>
+        <option value="İstanbul">İstanbul</option>
+        <option value="Ankara">Ankara</option>
+        <option value="İzmir">İzmir</option>
+      </select>
+
+      <select id="district">
+        <option value="">İlçe Seç</option>
+      </select>
+
+      <button class="search-btn" onclick="searchLocations()">Ara</button>
+    </div>
+
+    <iframe src="https://www.openstreetmap.org/export/embed.html"></iframe>
+  </div>
+
+  <button class="back-button" onclick="navigateTo('./afet.html')">Ana Sayfaya Dön</button>
+
+  <script>
+    document.getElementById("city").addEventListener("change", function() {
+      var city = this.value;
+      var districtSelect = document.getElementById("district");
+      districtSelect.innerHTML = "<option value=''>İlçe Seç</option>";
+
+      if (city === "İstanbul") {
+        districtSelect.innerHTML += "<option value='Kadıköy'>Kadıköy</option><option value='Beşiktaş'>Beşiktaş</option>";
+      } else if (city === "Ankara") {
+        districtSelect.innerHTML += "<option value='Çankaya'>Çankaya</option><option value='Keçiören'>Keçiören</option>";
+      } else if (city === "İzmir") {
+        districtSelect.innerHTML += "<option value='Konak'>Konak</option><option value='Bornova'>Bornova</option>";
+      }
+    });
+
+
+    function navigateTo(url) {
+    document.body.style.opacity = "0";
+    setTimeout(() => {
+        history.pushState(null, null, url); // Geçmişe ekleme yap
+        window.location.href = url;
+    }, 300);
+}
+
+  </script>
+
+</body>
+</html>

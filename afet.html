@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yardım ve Afet Destek</title>
+  <link rel="stylesheet" href="./style2.css">
+  <link href="./bootstrap/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark bg-danger shadow-lg">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <svg xmlns="http://www.w3.org/2000/svg" class="me-2" height="30" width="30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+        Deprem Yardım Merkezi
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="./afet.html">Ana Sayfa</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="./toplanma.html">Toplanma Alanları</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="./bagıs.html">Yardım Et</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="./iletişim.html">İletişim</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="./gırıs.html">Gönüllü Giriş</a>
+          </li>
+         
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    
+    <h1> <i class="fa-solid fa-house"></i>
+      Deprem Yardım ve Bilgilendirme Merkezi</h1>
+      <button class="help-btn" onclick="navigateTo('./form.html')">
+        <i class="fa-duotone fa-regular fa-clipboard"></i> Yardım Talep Formu
+      </button>
+     <p>Yapay Zeka ile Öncelikli Yardım Planlama Sistemi</p>
+  </header>
+
+  <main >
+    
+
+    <section class="card-container">
+
+
+      <div class="card" onclick="navigateTo('./hakkında.html')">
+        
+        <div class="card-content">
+          <h3><i class="fa-duotone fa-regular fa-question"></i> Proje Hakkında</h3>
+          <p>AfetDestekAl, doğal afetlerden etkilenen bireylerin ihtiyaçlarını karşılamak amacıyla oluşturulmuş 
+            bir platformdur. Gönüllülerin ve bağışçıların desteğiyle afet bölgelerine yardım ulaştırmayı hedefler</p>
+        </div>
+      </div>
+
+      <div class="card" onclick="navigateTo('./bagıs.html')">
+        
+        <div class="card-content">
+          <h3><i class="fa-duotone fa-regular fa-heart"></i> Bağış Yap</h3>
+          <p>Afet bölgelerindeki ihtiyaç sahiplerine destek olmak için bağış yapabilirsiniz. Finansal katkılarınız, 
+            acil ihtiyaç malzemelerinin temini ve lojistik süreçlerin yönetilmesine yardımcı olur.</p>
+        </div>
+      </div>
+
+      <div class="card" onclick="navigateTo('./gonullu.html')">
+        
+        <div class="card-content">
+          <h3> <i class="fa-duotone fa-regular fa-hashtag"></i>
+            Gönüllü Ol</h3>
+          <p>AfetDestekAl ekibine katılarak gönüllü olabilirsiniz. Sahada aktif görev alabilir, yardım 
+            faaliyetlerine destek sağlayabilir veya dijital platformlar üzerinden katkıda bulunabilirsiniz.</p>
+        </div>
+      </div>
+
+  
+      <div class="card" onclick="navigateTo('./iletişim.html')">
+        
+        <div class="card-content">
+          <h3><i class="fa-duotone fa-regular fa-envelope"></i>
+           İletişim</h3>
+          <p>Herhangi bir sorunuz veya öneriniz varsa bizimle iletişime geçebilirsiniz. Destek ekibimiz, 
+            süreçlerle ilgili merak ettiklerinize yanıt vermekten memnuniyet duyar.</p>
+        </div>
+      </div>
+
+      <div class="card" onclick="navigateTo('./gırıs.html')">
+        
+        <div class="card-content">
+          <h3><i class="fa-solid fa-right-to-bracket"></i>
+           Gönüllü Giriş</h3>
+          <p>Halihazırda gönüllüyseniz, sistem üzerinden giriş yaparak görevlerinizi
+             takip edebilir ve yönlendirmeleri alabilirsiniz.</p>
+        </div>
+      </div>
+    </section>
+
+   
+    
+      <!-- Toplanma Alanları Sayfasını İçeriğe Dahil Etme -->
+      <section class="toplanma-container">
+        <h2><i class="fa-duotone fa-solid fa-location-dot"></i>
+          En Yakın Toplanma Alanları</h2>
+        <p>Aşağıdaki haritadan toplanma alanlarını görebilirsiniz.</p>
+    
+        <div class="search-container">
+          <select id="city">
+            <option value="">Şehir Seç</option>
+            <option value="İstanbul">İstanbul</option>
+            <option value="Ankara">Ankara</option>
+            <option value="İzmir">İzmir</option>
+          </select>
+    
+          <select id="district">
+            <option value="">İlçe Seç</option>
+          </select>
+    
+          <button class="search-btn" onclick="searchLocations()">Ara</button>
+        </div>
+    
+        <iframe src="https://www.openstreetmap.org/export/embed.html"></iframe>
+      </section>
+    
+    
+    
+
+  </main>
+  <script src="./bootstrap/bootstrap/js/bootstrap.bundle.js"></script>
+  <script src="./script2.js"></script>
+</body>
+</html>

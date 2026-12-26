@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yardım Talep Formu</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0; padding: 0;
+      text-align: center;
+      opacity: 1;
+      transition: opacity 0.5s;
+    }
+    
+    .container {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #b71c1c;
+      margin-bottom: 20px;
+    }
+
+    input, select, textarea, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    textarea {
+      height: 100px;
+      resize: none;
+    }
+
+    button {
+      background-color: #b71c1c;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #880e4f;
+    }
+
+    .back-btn {
+      background-color: #444;
+      margin-top: 20px;
+    }
+
+    .back-btn:hover {
+      background-color: #222;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Yardım Talep Formu</h2>
+    <form id="yardimForm">
+      <input type="text" placeholder="Ad Soyad" required>
+      <input type="email" placeholder="E-posta" required>
+      <input type="tel" placeholder="Telefon Numarası" required>
+      <input type="text" placeholder="Adres" required>
+      <input type="number" placeholder="Yaş" required>
+      
+      <select required>
+        <option value="">Sağlık Durumu</option>
+        <option>İyi</option>
+        <option>Hafif Rahatsız</option>
+        <option>Ciddi Rahatsız</option>
+      </select>
+
+      <input type="text" placeholder="Hasta Durumu" required>
+      <input type="text" placeholder="Barınma Durumu" required>
+      
+      <select required>
+        <option value="">İhtiyaç Türü</option>
+        <option>Barınma</option>
+        <option>Yiyecek</option>
+        <option>İlaç</option>
+        <option>Su</option>
+        <option>Psikolojik Destek</option>
+      </select>
+
+      <input type="number" placeholder="Öncelik Skoru" required>
+      <textarea placeholder="Açıklama (Varsa)"></textarea>
+      <input type="date" placeholder="Talep Tarihi" required>
+
+      <button type="submit">Gönder</button>
+    </form>
+
+    <button class="back-btn" onclick="navigateTo('afet.html')">Ana Sayfaya Dön</button>
+  </div>
+
+  <script>
+ function navigateTo(url) {
+    document.body.style.opacity = "0";
+    setTimeout(() => {
+        history.pushState(null, null, url); // Geçmişe ekleme yap
+        window.location.href = url;
+    }, 300);
+}
+
+  </script>
+
+</body>
+</html>

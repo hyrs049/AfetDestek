@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kullanıcı Girişi</title>
+  <style>
+    /* Genel Stil */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      opacity: 1;
+      transition: opacity 0.5s;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 100px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #d50000;
+      font-size: 1.8em;
+      margin-bottom: 20px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    input, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    button {
+      background-color: #d50000;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s ease-in-out;
+    }
+
+    button:hover {
+      background-color: #b71c1c;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container" >
+    <h2>Giriş Yap</h2>
+
+    <input type="text" id="username" placeholder="Kullanıcı Adınızı Girin">
+    <input type="password" id="password" placeholder="Şifrenizi Girin">
+    <button onclick="login()">Giriş Yap</button>
+
+    <!-- Ana Sayfaya Dön Butonu -->
+    <button onclick="navigateTo('./afet.html')">Ana Sayfaya Dön</button>
+  </div>
+  <script>
+function navigateTo(url) {
+    document.body.style.opacity = "0";
+    setTimeout(() => {
+         // Geçmişe ekleme yap
+        window.location.href = url;
+    }, 300);
+}
+function login() {
+    console.log("Giriş fonksiyonu çalıştı!"); // Konsola mesaj yazdır
+    alert("Giriş işlemi başarılı!"); // Kullanıcıya mesaj göster
+    window.location.href = "./table.html";  
+}
+
+</script>
+
+</body>
+</html>

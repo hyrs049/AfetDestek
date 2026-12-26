@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim & Destek</title>
+    <link rel="stylesheet" href="style3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container" >
+        <h1>İletişim ve Destek</h1>
+
+        <div class="table-container">
+            <div class="table-item">
+                <h2><i class="fa-solid fa-phone"></i> Acil Numaralar</h2>
+                <ul>
+                    <li><a href="tel:112">112 Acil Çağrı Merkezi</a></li>
+                    <li><a href="tel:110">110 İtfaiye</a></li>
+                    <li><a href="tel:155">155 Polis</a></li>
+                    <li><a href="tel:122">122 AFAD</a></li>
+                </ul>
+            </div>
+
+            <div class="table-item">
+                <h2><i class="fa-solid fa-envelope"></i> Bize Ulaşın</h2>
+                <form id="contactForm">
+                    <input type="text" name="name" placeholder="Adınız">
+                    <input type="email" name="email" placeholder="E-posta Adresiniz">
+                    <textarea name="message" placeholder="Mesajınız"></textarea>
+                    <button type="submit">Gönder</button>
+                </form>
+            </div>
+
+            <div class="table-item">
+                <h2><i class="fa-solid fa-circle-info"></i> Bilgilendirme</h2>
+                <p>Deprem ve diğer afetler hakkında güncel bilgiler için bültenimize abone olun.</p>
+                <form id="newsletterForm">
+                    <input type="email" name="newsletter-email" placeholder="E-posta Adresiniz">
+                    <button type="submit">Abone Ol</button>
+                </form>
+            </div>
+        </div>
+
+        <button class="back-btn" onclick="navigateTo('afet.html')">Ana Sayfaya Dön</button>
+    </div>
+
+    <script src="script3.js"></script>
+</body>
+</html>
